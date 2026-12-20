@@ -14,8 +14,6 @@ public static class ServiceClientCodegenExtensions
 		options.CodeGeneration.AlwaysUseServiceLocationFor<InventoryManagementClient>();
 		options.CodeGeneration.AlwaysUseServiceLocationFor<ProductCatalogClient>();
 		options.CodeGeneration.AlwaysUseServiceLocationFor<QuoteManagementClient>();
-		options.CodeGeneration.AlwaysUseServiceLocationFor<PaymentProcessingClient>();
-		options.CodeGeneration.AlwaysUseServiceLocationFor<ShipmentProcessingClient>();
 		options.CodeGeneration.AlwaysUseServiceLocationFor<SignalRClient>();
 		return options;
 	}

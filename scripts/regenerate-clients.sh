@@ -24,8 +24,6 @@ if [ "$TARGET" = "backend" ] || [ "$TARGET" = "all" ]; then
     ["InventoryManagement"]="http://ecommerceddd-inventory-management/swagger/v2/swagger.json|InventoryManagement"
     ["CustomerManagement"]="http://ecommerceddd-customer-management/swagger/v2/swagger.json|CustomerManagement"
     ["QuoteManagement"]="http://ecommerceddd-quote-management/swagger/v2/swagger.json|QuoteManagement"
-    ["PaymentProcessing"]="http://ecommerceddd-payment-processing/swagger/v2/swagger.json|PaymentProcessing"
-    ["ShipmentProcessing"]="http://ecommerceddd-shipment-processing/swagger/v2/swagger.json|ShipmentProcessing"
   )
 
   for service in "${!BACKEND_SERVICES[@]}"; do
