@@ -12,8 +12,10 @@ public class RequestShipmentHandler(
 
 	public async Task<Result> HandleAsync(RequestShipment command, CancellationToken cancellationToken)
     {
+		var orderId = OrderId.Of(command.OrderId);
+
 		// Requested by an earlier attempt.
-		if (await _orderShipmentLookup.HasShipmentAsync(command.OrderId, cancellationToken))
+		if (await _orderShipmentLookup.HasShipmentAsync(orderId, cancellationToken))
 			return Result.Ok();
 
         // Snapshot the customer's shipping address onto the shipment for audit.
@@ -23,7 +25,11 @@ public class RequestShipmentHandler(
         if (string.IsNullOrWhiteSpace(shippingAddress))
             return Result.Fail(new ValidationError($"Shipping address not found for customer {command.CustomerId}."));
 
-        var shipmentData = new ShipmentData(command.OrderId, shippingAddress, command.ProductItems);
+        var productItems = command.ProductItems
+            .Select(p => new ProductItem(ProductId.Of(p.ProductId), p.Quantity))
+            .ToList();
+
+        var shipmentData = new ShipmentData(orderId, shippingAddress, productItems);
         var shipment = Shipment.Create(shipmentData);
 
 		var shipmentCreatedEvent = shipment.GetUncommittedEvents()
