@@ -15,6 +15,7 @@ global using EcommerceDDD.OrderProcessing.Application.Orders.GettingOrderEventHi
 global using EcommerceDDD.OrderProcessing.Application.Orders.CancelingOrder;
 global using EcommerceDDD.OrderProcessing.Application.Orders.ConfirmingDelivery;
 global using EcommerceDDD.OrderProcessing.Application.Orders.GettingOrders;
+global using EcommerceDDD.OrderProcessing.Application.Orders.NotifyingOrderStatus;
 global using EcommerceDDD.OrderProcessing.Application.Orders.PlacingOrder;
 global using EcommerceDDD.OrderProcessing.Application.Orders.ProcessingOrder;
 global using EcommerceDDD.OrderProcessing.Application.Payments.CancelingPayment;
@@ -32,10 +33,8 @@ global using EcommerceDDD.OrderProcessing.Infrastructure.Projections;
 global using EcommerceDDD.ServiceClients.Extensions;
 global using EcommerceDDD.ServiceClients.QuoteManagement.Models;
 global using EcommerceDDD.ServiceClients.Services.Notifications;
-global using EcommerceDDD.ServiceClients.Services.Payment;
 global using EcommerceDDD.ServiceClients.Services.Quote;
 global using EcommerceDDD.ServiceClients.Services.Inventory;
-global using EcommerceDDD.ServiceClients.Services.Shipment;
 global using FluentResults;
 global using JasperFx.Events.Projections;
 global using Marten;
