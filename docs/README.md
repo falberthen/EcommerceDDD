@@ -2,6 +2,8 @@
 
 An experimental full-stack application showcasing cutting-edge technologies and architectural patterns for building scalable e-commerce systems.
 
+📝 The design decisions behind this project are explained in a [blog series](https://falberthen.github.io/posts/ecommerceddd-pt1/).
+
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet) ![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular)  ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ![Build](https://github.com/falberthen/ecommerceddd/actions/workflows/ecommerceddd-build.yml/badge.svg) ![GitHub Issues](https://img.shields.io/github/issues/falberthen/ecommerceddd)
@@ -32,13 +34,13 @@ An experimental full-stack application showcasing cutting-edge technologies and 
 ### High-Level Overview
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/falberthen/EcommerceDDD/master/images/EcommerceDDD-hl-architecture.png" alt="High-Level Architecture"/>
+  <img src="https://raw.githubusercontent.com/falberthen/EcommerceDDD/master/docs/diagrams/hl-architecture.png" alt="High-Level Architecture"/>
 </p>
 
 ### Detailed Architecture
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/falberthen/EcommerceDDD/master/images/EcommerceDDD-detailed-architecture.png" alt="Detailed Architecture"/>
+  <img src="https://raw.githubusercontent.com/falberthen/EcommerceDDD/master/docs/diagrams/detailed-architecture.png" alt="Detailed Architecture"/>
 </p>
 
 ---
@@ -105,7 +107,7 @@ Each microservice is self-contained with its own API, Application, Domain and In
 #### Internal Communication (Service-to-Service)
 
 - **Synchronous:** microservices call each other directly using **Kiota-generated typed HTTP clients**.
-- **Asynchronous:** messaging runs on [Wolverine](https://wolverinefx.net). `PaymentProcessing` and `ShipmentProcessing` publish integration events to the `payments` and `shipments` **Kafka** topics through the durable outbox. `OrderProcessing` is the only consumer, through the durable inbox, since the `OrderSaga` is orchestrated there. The saga's domain events travel over durable local queues.
+- **Asynchronous:** messaging runs on [Wolverine](https://wolverinefx.net). The `OrderSaga` in `OrderProcessing` sends commands to the `payments.commands` and `shipments.commands` **Kafka** topics. `PaymentProcessing` and `ShipmentProcessing` answer with integration events on `payments.events` and `shipments.events`. Every topic is written through the durable outbox and read through the durable inbox. The saga's domain events travel over durable local queues.
 
 ---
 

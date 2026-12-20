@@ -1,16 +1,14 @@
 ﻿namespace EcommerceDDD.OrderProcessing.Application.Shipments.RequestingShipment;
 
+/// <summary>
+/// Asks the shipment service for the shipment of an order.
+/// </summary>
+[MessageIdentity(nameof(RequestShipment))]
 public record class RequestShipment : ICommand
 {
-	public OrderId OrderId { get; private set; }
-
-	public static RequestShipment Create(OrderId orderId)
-	{
-		if (orderId is null)
-			throw new ArgumentNullException(nameof(orderId));
-
-		return new RequestShipment(orderId);
-	}
-
-	private RequestShipment(OrderId orderId) => OrderId = orderId;
+	public Guid OrderId { get; set; }
+	public Guid CustomerId { get; set; }
+	public List<ShipmentItem> ProductItems { get; set; } = [];
 }
+
+public record ShipmentItem(Guid ProductId, int Quantity);

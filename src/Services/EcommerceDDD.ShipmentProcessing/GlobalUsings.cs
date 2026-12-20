@@ -11,7 +11,6 @@ global using EcommerceDDD.Core.Persistence;
 global using EcommerceDDD.Core.Validation;
 global using EcommerceDDD.ServiceClients.Extensions;
 global using EcommerceDDD.ServiceClients.Services.CustomerManagement;
-global using EcommerceDDD.ShipmentProcessing.API.Controllers.Requests;
 global using EcommerceDDD.ShipmentProcessing.Application.ProcessingShipment;
 global using EcommerceDDD.ShipmentProcessing.Application.ProcessingShipment.IntegrationEvents;
 global using EcommerceDDD.ShipmentProcessing.Application.RequestingShipment;

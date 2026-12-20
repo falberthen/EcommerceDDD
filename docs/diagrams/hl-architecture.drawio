@@ -1,0 +1,111 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="zJTJ7hsfXEKCyoiLreLQ">
+    <mxGraphModel dx="1097" dy="425" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="spa" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#FAD7AC;strokeColor=#B46504;fontStyle=1;" value="Single Page Application&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal;&quot;&gt;Angular&lt;/span&gt;" vertex="1">
+          <mxGeometry height="40" width="130" x="20" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="cc" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F3F9F1;strokeColor=#82B366;" value="" vertex="1">
+          <mxGeometry height="230" width="180" x="185" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="h-cc" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#313131;" value="Crosscutting" vertex="1">
+          <mxGeometry height="22" width="180" x="185" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#d5e8d4;strokeColor=#82b366;" value="Identity Server&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal;&quot;&gt;Duende · issues tokens&lt;/span&gt;" vertex="1">
+          <mxGeometry height="32" width="150" x="200" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#d5e8d4;strokeColor=#82b366;" value="API Gateway&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal;&quot;&gt;Ocelot&lt;/span&gt;" vertex="1">
+          <mxGeometry height="32" width="150" x="200" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="signalr" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#d5e8d4;strokeColor=#82b366;" value="SignalR&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal;&quot;&gt;order status&lt;/span&gt;" vertex="1">
+          <mxGeometry height="32" width="150" x="200" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ms" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F4F8FD;strokeColor=#6C8EBF;" value="" vertex="1">
+          <mxGeometry height="360" width="400" x="410" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="h-ms" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#313131;" value="Microservices" vertex="1">
+          <mxGeometry height="22" width="400" x="410" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="g-sync" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=4 3;" value="" vertex="1">
+          <mxGeometry height="120" width="370" x="425" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="h-sync" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;fontFamily=Helvetica;fontColor=#313131;" value="Request / response&lt;span style=&quot;font-size: 9px; font-weight: normal;&quot;&gt; · HTTP&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="300" x="437" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Customer Management" vertex="1">
+          <mxGeometry height="32" width="170" x="440" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Product Catalog" vertex="1">
+          <mxGeometry height="32" width="155" x="625" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Inventory Management" vertex="1">
+          <mxGeometry height="32" width="170" x="440" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="quote" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Quote Management" vertex="1">
+          <mxGeometry height="32" width="155" x="625" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="g-saga" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;dashPattern=4 3;" value="" vertex="1">
+          <mxGeometry height="165" width="370" x="425" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="h-saga" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;fontFamily=Helvetica;fontColor=#313131;" value="Order saga&lt;span style=&quot;font-size: 9px; font-weight: normal;&quot;&gt; · messaging&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="300" x="437" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="order" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Order Processing&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal;&quot;&gt;orchestrates the saga&lt;/span&gt;" vertex="1">
+          <mxGeometry height="32" width="340" x="440" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Payment Processing" vertex="1">
+          <mxGeometry height="32" width="340" x="440" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="shipment" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontSize=10;shadow=1;fontFamily=Helvetica;fontColor=#313131;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Shipment Processing" vertex="1">
+          <mxGeometry height="32" width="340" x="440" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E3F1DD;strokeColor=#82B366;fontSize=11;fontStyle=1;horizontal=0;fontFamily=Helvetica;fontColor=#313131;" value="Message Broker&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal;&quot;&gt;Kafka&lt;/span&gt;" vertex="1">
+          <mxGeometry height="132" width="30" x="841" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#B1DDF0;strokeColor=#10739E;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#313131;shadow=1;" value="PostgreSQL&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal;&quot;&gt;Marten event store and read models&lt;/span&gt;" vertex="1">
+          <mxGeometry height="32" width="400" x="410" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="e-spa" edge="1" parent="1" source="spa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;startArrow=open;startFill=0;startSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="gateway" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-gw-ms" edge="1" parent="1" source="gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.4389;entryDx=0;entryDy=0;" target="ms" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-gw-id" edge="1" parent="1" source="gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="identity" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ms-id" edge="1" parent="1" source="ms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="identity" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sr-gw" edge="1" parent="1" source="signalr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="gateway" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-order-sr" edge="1" parent="1" source="order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="signalr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-http" edge="1" parent="1" source="g-saga" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="g-sync" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-order-k" edge="1" parent="1" source="order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;startArrow=open;startFill=0;startSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.1590909090909091;entryDx=0;entryDy=0;" target="broker" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-pay-k" edge="1" parent="1" source="payment" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;startArrow=open;startFill=0;startSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="broker" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ship-k" edge="1" parent="1" source="shipment" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;startArrow=open;startFill=0;startSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8409090909090909;entryDx=0;entryDy=0;" target="broker" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ms-pg" edge="1" parent="1" source="ms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B5B5B;strokeWidth=1;endArrow=open;endFill=0;endSize=5;fontSize=8;fontColor=#5B5B5B;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="postgres" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="G1ow8EUQw_akX_1M1s8E-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 5px;&quot;&gt;HTTP&lt;/font&gt;" vertex="1">
+          <mxGeometry height="12" width="32" x="605" y="197" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

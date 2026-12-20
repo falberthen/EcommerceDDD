@@ -18,7 +18,7 @@ public class RequestPaymentHandlerTests
 
 		var paymentWriteRepository = new DummyEventStoreRepository<Payment>();
 
-        var requestPayment = RequestPayment.Create(customerId, orderId, totalAmount, currency, productItems);
+        var requestPayment = BuildRequestPayment(customerId, orderId, totalAmount, productItems);
         var requestPaymentHandler = new RequestPaymentHandler(_orderPaymentLookup, paymentWriteRepository);
 
         // When
@@ -51,7 +51,7 @@ public class RequestPaymentHandlerTests
 			.Returns(true);
 
 		var paymentWriteRepository = new DummyEventStoreRepository<Payment>();
-		var requestPayment = RequestPayment.Create(customerId, orderId, totalAmount, currency, productItems);
+		var requestPayment = BuildRequestPayment(customerId, orderId, totalAmount, productItems);
 		var requestPaymentHandler = new RequestPaymentHandler(_orderPaymentLookup, paymentWriteRepository);
 
 		// When
@@ -61,6 +61,19 @@ public class RequestPaymentHandlerTests
 		Assert.Empty(paymentWriteRepository.AggregateStream);
 		Assert.Empty(paymentWriteRepository.PublishedMessages);
 	}
+
+	private static RequestPayment BuildRequestPayment(CustomerId customerId, OrderId orderId,
+		Money totalAmount, List<ProductItem> productItems) =>
+		new()
+		{
+			CustomerId = customerId.Value,
+			OrderId = orderId.Value,
+			TotalAmount = totalAmount.Amount,
+			CurrencyCode = totalAmount.Currency.Code,
+			ProductItems = productItems
+				.Select(p => new PaymentItem(p.ProductId.Value, p.Quantity))
+				.ToList()
+		};
 
 	private IOrderPaymentLookup _orderPaymentLookup = Substitute.For<IOrderPaymentLookup>();
 }

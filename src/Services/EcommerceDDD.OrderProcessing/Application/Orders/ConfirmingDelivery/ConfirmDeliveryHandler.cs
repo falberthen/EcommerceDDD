@@ -1,14 +1,11 @@
 namespace EcommerceDDD.OrderProcessing.Application.Orders.ConfirmingDelivery;
 
 public class ConfirmDeliveryHandler(
-	IOrderNotificationService orderNotificationService,
 	IEventStoreRepository<Order> orderWriteRepository,
 	IUserInfoRequester userInfoRequester,
 	OrderMetrics orderMetrics
 )
 {
-	private readonly IOrderNotificationService _orderNotificationService = orderNotificationService
-		?? throw new ArgumentNullException(nameof(orderNotificationService));
 	private readonly IEventStoreRepository<Order> _orderWriteRepository = orderWriteRepository
 		?? throw new ArgumentNullException(nameof(orderWriteRepository));
 	private readonly IUserInfoRequester _userInfoRequester = userInfoRequester
@@ -42,13 +39,6 @@ public class ConfirmDeliveryHandler(
 		await _orderWriteRepository
 			.AppendEventsAndCommitAsync(order, cancellationToken, orderDeliveredEvent!);
 		_orderMetrics.RecordCompleted();
-
-		await _orderNotificationService.UpdateOrderStatusAsync(
-			order.CustomerId.Value,
-			order.Id.Value,
-			order.Status.ToString(),
-			(int)order.Status,
-			cancellationToken);
 
 		return Result.Ok();
 	}

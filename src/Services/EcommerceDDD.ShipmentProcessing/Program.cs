@@ -1,12 +1,6 @@
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 
-// API Versioning
-services.AddApiVersioning(ApiVersions.V2);
-
-services.AddHttpClient();
-services.AddControllers();
-services.AddEndpointsApiExplorer();
 services.AddCoreInfrastructure(builder.Configuration, options =>
 {
     options.UseServiceClientServiceLocation();
@@ -15,8 +9,10 @@ services.AddCoreInfrastructure(builder.Configuration, options =>
     options.UseKafka(builder.Configuration["Kafka:ConnectionString"]!)
         .AutoProvision();
 
-    options.PublishMessage<ShipmentFinalized>().ToKafkaTopic("shipments").UseDurableOutbox();
-    options.PublishMessage<ShipmentNotDelivered>().ToKafkaTopic("shipments").UseDurableOutbox();
+    // Commands and events have their own topics, so a listener never receives its own messages back.
+    options.ListenToKafkaTopic("shipments.commands").UseDurableInbox();
+    options.PublishMessage<ShipmentFinalized>().ToKafkaTopic("shipments.events").UseDurableOutbox();
+    options.PublishMessage<ShipmentNotDelivered>().ToKafkaTopic("shipments.events").UseDurableOutbox();
 
     // Shipment processing runs over durable local queues, so a crash can't leave a shipment pending.
     options.Policies.UseDurableLocalQueues();
@@ -34,24 +30,9 @@ services.AddScoped<IEventStoreRepository<Shipment>, MartenRepository<Shipment>>(
 services.AddMarten(builder.Configuration, options =>
     options.ConfigureProjections());
 
-// Policies
-services.AddAuthorization(options =>
-{
-    options.AddPolicy(Policies.CanRead, AuthPolicyBuilder.CanRead);
-    options.AddPolicy(Policies.CanWrite, AuthPolicyBuilder.CanWrite);
-});
-
 // App
 var app = builder.Build();
-app.UseExceptionHandler();
-
-if (app.Environment.IsDevelopment())
-    app.UseSwagger(builder.Configuration);
-
 app.UseRouting();
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapControllers();
 app.UseHealthChecks();
 
 await app.RunAsync();

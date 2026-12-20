@@ -79,20 +79,6 @@ public static class KiotaClientExtensions
 		return services;
 	}
 
-	public static IServiceCollection AddPaymentServiceClient(this IServiceCollection services, string? baseUrl)
-	{
-		services.AddKiotaClient<PaymentProcessingClient>(baseUrl);
-		services.AddScoped<IPaymentService, PaymentService>();
-		return services;
-	}
-
-	public static IServiceCollection AddShipmentServiceClient(this IServiceCollection services, string? baseUrl)
-	{
-		services.AddKiotaClient<ShipmentProcessingClient>(baseUrl);
-		services.AddScoped<IShipmentService, ShipmentService>();
-		return services;
-	}
-
 	public static IServiceCollection AddOrderNotificationServiceClient(this IServiceCollection services, string? baseUrl)
 	{
 		// Pushes run inline in request handlers: fail fast so a dead hub can't outlast the gateway's 3s budget.
@@ -115,12 +101,6 @@ public static class KiotaClientExtensions
 
 	public static IServiceCollection AddQuoteServiceClient(this IServiceCollection services, IConfiguration configuration)
 		=> services.AddQuoteServiceClient(GetOptions(configuration).QuoteManagement);
-
-	public static IServiceCollection AddPaymentServiceClient(this IServiceCollection services, IConfiguration configuration)
-		=> services.AddPaymentServiceClient(GetOptions(configuration).PaymentProcessing);
-
-	public static IServiceCollection AddShipmentServiceClient(this IServiceCollection services, IConfiguration configuration)
-		=> services.AddShipmentServiceClient(GetOptions(configuration).ShipmentProcessing);
 
 	public static IServiceCollection AddOrderNotificationServiceClient(this IServiceCollection services, IConfiguration configuration)
 		=> services.AddOrderNotificationServiceClient(GetOptions(configuration).SignalRClient);

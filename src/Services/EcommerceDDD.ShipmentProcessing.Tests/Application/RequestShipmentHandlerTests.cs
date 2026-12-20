@@ -18,7 +18,7 @@ public class RequestShipmentHandlerTests
             .Returns("123 Main St");
 
         var shipmentWriteRepository = new DummyEventStoreRepository<Shipment>();
-        var requestShipment = RequestShipment.Create(orderId, Guid.NewGuid(), productItems);
+        var requestShipment = BuildRequestShipment(orderId, productItems);
         var requestShipmentHandler = new RequestShipmentHandler(_customerManagementService, _orderShipmentLookup, shipmentWriteRepository);
 
         // When
@@ -48,7 +48,7 @@ public class RequestShipmentHandlerTests
 			.Returns(true);
 
 		var shipmentWriteRepository = new DummyEventStoreRepository<Shipment>();
-		var requestShipment = RequestShipment.Create(orderId, Guid.NewGuid(), productItems);
+		var requestShipment = BuildRequestShipment(orderId, productItems);
 		var requestShipmentHandler = new RequestShipmentHandler(_customerManagementService, _orderShipmentLookup, shipmentWriteRepository);
 
 		// When
@@ -60,6 +60,16 @@ public class RequestShipmentHandlerTests
 		await _customerManagementService.DidNotReceive()
 			.GetShippingAddressAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>());
 	}
+
+	private static RequestShipment BuildRequestShipment(OrderId orderId, List<ProductItem> productItems) =>
+		new()
+		{
+			OrderId = orderId.Value,
+			CustomerId = Guid.NewGuid(),
+			ProductItems = productItems
+				.Select(p => new ShipmentItem(p.ProductId.Value, p.Quantity))
+				.ToList()
+		};
 
     private ICustomerManagementService _customerManagementService = Substitute.For<ICustomerManagementService>();
 	private IOrderShipmentLookup _orderShipmentLookup = Substitute.For<IOrderShipmentLookup>();

@@ -17,7 +17,7 @@ public class CancelOrderHandlerTests : IDisposable
 
 		var cancelOrder = CancelOrder.Create(order.Id, OrderCancellationReason.ShipmentNotDelivered);
 		var cancelOrderHandler = new CancelOrderHandler(
-			_orderNotificationService, _productInventoryHandler, orderWriteRepository, _orderMetrics.Metrics);
+			_productInventoryHandler, orderWriteRepository, _orderMetrics.Metrics);
 
 		// When
 		await cancelOrderHandler.HandleAsync(cancelOrder, CancellationToken.None);
@@ -56,7 +56,7 @@ public class CancelOrderHandlerTests : IDisposable
 
 		var cancelOrder = CancelOrder.Create(order.Id, OrderCancellationReason.ShipmentNotDelivered);
 		var cancelOrderHandler = new CancelOrderHandler(
-			_orderNotificationService, _productInventoryHandler, orderWriteRepository, _orderMetrics.Metrics);
+			_productInventoryHandler, orderWriteRepository, _orderMetrics.Metrics);
 
 		// When
 		await cancelOrderHandler.HandleAsync(cancelOrder, CancellationToken.None);
@@ -78,7 +78,7 @@ public class CancelOrderHandlerTests : IDisposable
 
 		var cancelOrder = CancelOrder.Create(order.Id, OrderCancellationReason.ProductWasOutOfStock);
 		var cancelOrderHandler = new CancelOrderHandler(
-			_orderNotificationService, _productInventoryHandler, orderWriteRepository, _orderMetrics.Metrics);
+			_productInventoryHandler, orderWriteRepository, _orderMetrics.Metrics);
 
 		// When: the same message is handled twice, as a Wolverine retry would
 		await cancelOrderHandler.HandleAsync(cancelOrder, CancellationToken.None);
@@ -94,7 +94,6 @@ public class CancelOrderHandlerTests : IDisposable
 
 	public void Dispose() => _orderMetrics.Dispose();
 
-	private IOrderNotificationService _orderNotificationService = Substitute.For<IOrderNotificationService>();
 	private IProductInventoryHandler _productInventoryHandler = Substitute.For<IProductInventoryHandler>();
 	private OrderMetricsRecorder _orderMetrics = new();
 }

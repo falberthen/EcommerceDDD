@@ -8,7 +8,7 @@ public class CancelPaymentHandler(
 	public async Task<Result> HandleAsync(CancelPayment command, CancellationToken cancellationToken)
 	{
 		var payment = await _paymentWriteRepository
-			.FetchForWritingAsync(command.PaymentId.Value, cancellationToken: cancellationToken);
+			.FetchForWritingAsync(command.PaymentId, cancellationToken: cancellationToken);
 
 		if (payment is null)
 			return Result.Fail(new RecordNotFoundError($"Failed to find the payment {command.PaymentId}."));

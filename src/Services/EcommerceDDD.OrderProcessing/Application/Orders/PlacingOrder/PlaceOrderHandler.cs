@@ -1,14 +1,11 @@
 ﻿namespace EcommerceDDD.OrderProcessing.Application.Orders.PlacingOrder;
 
 public class PlaceOrderHandler(
-	IOrderNotificationService orderNotificationService,
 	IQuoteService quoteService,
 	IEventStoreRepository<Order> orderWriteRepository,
 	IUserInfoRequester userInfoRequester
 )
 {
-	private readonly IOrderNotificationService _orderNotificationService = orderNotificationService
-		?? throw new ArgumentNullException(nameof(orderNotificationService));
 	private readonly IQuoteService _quoteService = quoteService
 		?? throw new ArgumentNullException(nameof(quoteService));
 	private readonly IEventStoreRepository<Order> _orderWriteRepository = orderWriteRepository
@@ -62,13 +59,6 @@ public class PlaceOrderHandler(
 		// The quote is confirmed by ProcessOrder.
 		await _orderWriteRepository
 			.AppendEventsAndCommitAsync(order, cancellationToken, orderPlacedEvent!);
-
-		await _orderNotificationService.UpdateOrderStatusAsync(
-			order.CustomerId.Value,
-			order.Id.Value,
-			order.Status.ToString(),
-			(int)order.Status,
-			cancellationToken);
 
 		return Result.Ok();
 	}

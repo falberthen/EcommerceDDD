@@ -30,9 +30,6 @@ public class OwnershipGuardTests
 		typeof(ProcessOrderHandler),
 		typeof(CancelOrderHandler),
 		typeof(RecordPaymentHandler),
-		typeof(RequestPaymentHandler),
-		typeof(RequestCancelPaymentHandler),
-		typeof(RecordShipmentHandler),
-		typeof(RequestShipmentHandler)
+		typeof(RecordShipmentHandler)
 	];
 }

@@ -20,7 +20,12 @@ public class CancelPaymentHandlerTests
 		var paymentWriteRepository = new DummyEventStoreRepository<Payment>();
 		await paymentWriteRepository.AppendEventsAndCommitAsync(payment);
 
-		var cancelPayment = CancelPayment.Create(orderId, payment.Id, (int)PaymentCancellationReason.OrderCanceled);
+		var cancelPayment = new CancelPayment
+		{
+			OrderId = orderId.Value,
+			PaymentId = payment.Id.Value,
+			PaymentCancellationReason = PaymentCancellationReason.OrderCanceled
+		};
 		var cancelPaymentHandler = new CancelPaymentHandler(paymentWriteRepository);
 
 		// When
