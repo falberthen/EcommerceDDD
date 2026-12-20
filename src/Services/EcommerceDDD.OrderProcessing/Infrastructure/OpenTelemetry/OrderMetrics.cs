@@ -27,6 +27,7 @@ public class OrderMetrics
 				OrderCancellationReason.CustomerReachedStoreCreditLimit => "credit_limit",
 				OrderCancellationReason.ShipmentNotDelivered => "not_delivered",
 				OrderCancellationReason.QuoteUnavailable => "quote_unavailable",
+				OrderCancellationReason.PaymentTimedOut => "payment_timed_out",
 				_ => "other"
 			}));
 }

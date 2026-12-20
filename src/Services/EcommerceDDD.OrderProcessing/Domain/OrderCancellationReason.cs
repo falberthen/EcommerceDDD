@@ -10,5 +10,7 @@ public enum OrderCancellationReason
     [Description("Shipment could not be delivered")]
     ShipmentNotDelivered = 3,
     [Description("Quote is no longer available")]
-    QuoteUnavailable = 4
+    QuoteUnavailable = 4,
+    [Description("Payment was not confirmed in time")]
+    PaymentTimedOut = 5
 }
