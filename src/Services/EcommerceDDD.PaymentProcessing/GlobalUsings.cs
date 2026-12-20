@@ -8,7 +8,6 @@ global using EcommerceDDD.Core.Infrastructure.Identity;
 global using EcommerceDDD.Core.Infrastructure.Marten;
 global using EcommerceDDD.Core.Infrastructure.WebApi;
 global using EcommerceDDD.Core.Persistence;
-global using EcommerceDDD.PaymentProcessing.API.Controllers.Requests;
 global using EcommerceDDD.PaymentProcessing.Application.CancelingPayment;
 global using EcommerceDDD.PaymentProcessing.Application.ProcessingPayment;
 global using EcommerceDDD.PaymentProcessing.Application.ProcessingPayment.IntegrationEvents;

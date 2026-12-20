@@ -1,11 +1,6 @@
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 
-// API Versioning
-services.AddApiVersioning(ApiVersions.V2);
-
-services.AddControllers();
-services.AddEndpointsApiExplorer();
 services.AddCoreInfrastructure(builder.Configuration, options =>
 {
     options.UseServiceClientServiceLocation();
@@ -14,8 +9,10 @@ services.AddCoreInfrastructure(builder.Configuration, options =>
     options.UseKafka(builder.Configuration["Kafka:ConnectionString"]!)
         .AutoProvision();
 
-    options.PublishMessage<PaymentFinalized>().ToKafkaTopic("payments").UseDurableOutbox();
-    options.PublishMessage<CustomerReachedStoreCreditLimit>().ToKafkaTopic("payments").UseDurableOutbox();
+    // Commands and events have their own topics, so a listener never receives its own messages back.
+    options.ListenToKafkaTopic("payments.commands").UseDurableInbox();
+    options.PublishMessage<PaymentFinalized>().ToKafkaTopic("payments.events").UseDurableOutbox();
+    options.PublishMessage<CustomerReachedStoreCreditLimit>().ToKafkaTopic("payments.events").UseDurableOutbox();
 
     // Payment processing runs over durable local queues, so a crash can't leave a payment pending.
     options.Policies.UseDurableLocalQueues();
@@ -34,24 +31,9 @@ services.AddScoped<IEventStoreRepository<Payment>, MartenRepository<Payment>>();
 services.AddMarten(builder.Configuration, options =>
     options.ConfigureProjections());
 
-// Policies
-services.AddAuthorization(options =>
-{
-    options.AddPolicy(Policies.CanWrite, AuthPolicyBuilder.CanWrite);
-    options.AddPolicy(Policies.CanDelete, AuthPolicyBuilder.CanDelete);
-});
-
 // App
 var app = builder.Build();
-app.UseExceptionHandler();
-
-if (app.Environment.IsDevelopment())
-    app.UseSwagger(builder.Configuration);
-
 app.UseRouting();
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapControllers();
 app.UseHealthChecks();
 
 await app.RunAsync();
