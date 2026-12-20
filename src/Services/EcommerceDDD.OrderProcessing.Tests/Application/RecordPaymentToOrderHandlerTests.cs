@@ -32,11 +32,8 @@ public class RecordPaymentToOrderHandlerTests
 		await orderWriteRepository
 			.AppendEventsAndCommitAsync(order, CancellationToken.None);
 
-		var orderNotificationService = Substitute.For<IOrderNotificationService>();
-
 		var recordPaymentToOrder = RecordPayment.Create(order.Id, paymentId, totalPaid);
-		var recordPaymentToOrderHandler = new RecordPaymentHandler(
-			orderNotificationService, orderWriteRepository, Substitute.For<IMessageBus>());
+		var recordPaymentToOrderHandler = new RecordPaymentHandler(orderWriteRepository, Substitute.For<IMessageBus>());
 
 		// When
 		await recordPaymentToOrderHandler

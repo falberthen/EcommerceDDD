@@ -1,12 +1,9 @@
 namespace EcommerceDDD.OrderProcessing.Application.Shipments.RecordingShipment;
 
 public class RecordShipmentHandler(
-	IOrderNotificationService orderNotificationService,
 	IEventStoreRepository<Order> orderWriteRepository
 )
 {
-	private readonly IOrderNotificationService _orderNotificationService = orderNotificationService
-		?? throw new ArgumentNullException(nameof(orderNotificationService));
 	private readonly IEventStoreRepository<Order> _orderWriteRepository = orderWriteRepository
 		?? throw new ArgumentNullException(nameof(orderWriteRepository));
 
@@ -24,15 +21,14 @@ public class RecordShipmentHandler(
 			return Result.Ok();
 
 		order.RecordShipment(command.ShipmentId);
-		await _orderWriteRepository
-			.AppendEventsAndCommitAsync(order, cancellationToken);
 
-		await _orderNotificationService.UpdateOrderStatusAsync(
-			order.CustomerId.Value,
-			order.Id.Value,
-			order.Status.ToString(),
-			(int)order.Status,
-			cancellationToken);
+		var orderShippedEvent = order.GetUncommittedEvents()
+			.OfType<OrderShipped>()
+			.FirstOrDefault();
+
+		// Committed with the order, so the saga is guaranteed to learn the order is shipped.
+		await _orderWriteRepository
+			.AppendEventsAndCommitAsync(order, cancellationToken, orderShippedEvent!);
 
 		return Result.Ok();
 	}

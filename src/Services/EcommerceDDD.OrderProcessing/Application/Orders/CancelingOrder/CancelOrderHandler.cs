@@ -1,14 +1,11 @@
 namespace EcommerceDDD.OrderProcessing.Application.Orders.CancelingOrder;
 
 public class CancelOrderHandler(
-	IOrderNotificationService orderNotificationService,
 	IProductInventoryHandler productInventoryHandler,
 	IEventStoreRepository<Order> orderWriteRepository,
 	OrderMetrics orderMetrics
 )
 {
-	private readonly IOrderNotificationService _orderNotificationService = orderNotificationService
-		?? throw new ArgumentNullException(nameof(orderNotificationService));
 	private readonly IProductInventoryHandler _productInventoryHandler = productInventoryHandler
 		?? throw new ArgumentNullException(nameof(productInventoryHandler));
 	private readonly IEventStoreRepository<Order> _orderWriteRepository = orderWriteRepository
@@ -52,13 +49,6 @@ public class CancelOrderHandler(
 		await _orderWriteRepository
 			.AppendEventsAndCommitAsync(order, cancellationToken, orderCanceledEvent!);
 		_orderMetrics.RecordCanceled(command.CancellationReason);
-
-		await _orderNotificationService.UpdateOrderStatusAsync(
-			order.CustomerId.Value,
-			command.OrderId.Value,
-			order.Status.ToString(),
-			(int)order.Status,
-			cancellationToken);
 
 		return Result.Ok();
 	}

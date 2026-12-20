@@ -36,8 +36,6 @@ public class ConfirmDeliveryHandlerTests : IDisposable
 		await orderWriteRepository
 			.AppendEventsAndCommitAsync(order);
 
-		var orderNotificationService = Substitute.For<IOrderNotificationService>();
-
 		var userInfoRequester = Substitute.For<IUserInfoRequester>();
 		userInfoRequester.GetCurrentUser()
 			.Returns(new UserInfo()
@@ -47,8 +45,7 @@ public class ConfirmDeliveryHandlerTests : IDisposable
 			});
 
 		var confirmDelivery = ConfirmDelivery.Create(order.Id);
-		var confirmDeliveryHandler = new ConfirmDeliveryHandler(orderNotificationService,
-			orderWriteRepository, userInfoRequester, _orderMetrics.Metrics);
+		var confirmDeliveryHandler = new ConfirmDeliveryHandler(orderWriteRepository, userInfoRequester, _orderMetrics.Metrics);
 
 		// When
 		await confirmDeliveryHandler.HandleAsync(confirmDelivery, CancellationToken.None);

@@ -11,7 +11,6 @@ public class PlaceOrderHandlerTests
 		var currency = Currency.OfCode(Currency.USDollar.Code);
 
 		var orderWriteRepository = new DummyEventStoreRepository<Order>();
-		var orderNotificationService = Substitute.For<IOrderNotificationService>();
 		var quoteService = Substitute.For<IQuoteService>();
 
 		var viewModelResponse = new QuoteViewModel()
@@ -36,7 +35,7 @@ public class PlaceOrderHandlerTests
 			.Returns(viewModelResponse);
 
 		var placeOrder = PlaceOrder.Create(OrderId.Of(Guid.NewGuid()), _quoteId);
-		var placeOrderHandler = new PlaceOrderHandler(orderNotificationService, quoteService,
+		var placeOrderHandler = new PlaceOrderHandler(quoteService,
 			orderWriteRepository, GivenCurrentCustomer(customerId.Value));
 
 		// When
@@ -59,7 +58,6 @@ public class PlaceOrderHandlerTests
 		var currentCustomerId = Guid.NewGuid();
 
 		var orderWriteRepository = new DummyEventStoreRepository<Order>();
-		var orderNotificationService = Substitute.For<IOrderNotificationService>();
 		var quoteService = Substitute.For<IQuoteService>();
 
 		quoteService.GetQuoteDetailsAsync(_quoteId.Value, Arg.Any<CancellationToken>())
@@ -81,7 +79,7 @@ public class PlaceOrderHandlerTests
 			});
 
 		var placeOrder = PlaceOrder.Create(OrderId.Of(Guid.NewGuid()), _quoteId);
-		var placeOrderHandler = new PlaceOrderHandler(orderNotificationService, quoteService,
+		var placeOrderHandler = new PlaceOrderHandler(quoteService,
 			orderWriteRepository, GivenCurrentCustomer(currentCustomerId));
 
 		// When
@@ -99,7 +97,6 @@ public class PlaceOrderHandlerTests
 		// Given
 		var customerId = Guid.NewGuid();
 		var orderWriteRepository = new DummyEventStoreRepository<Order>();
-		var orderNotificationService = Substitute.For<IOrderNotificationService>();
 		var quoteService = Substitute.For<IQuoteService>();
 
 		quoteService.GetQuoteDetailsAsync(_quoteId.Value, Arg.Any<CancellationToken>())
@@ -111,7 +108,7 @@ public class PlaceOrderHandlerTests
 			});
 
 		var placeOrder = PlaceOrder.Create(OrderId.Of(Guid.NewGuid()), _quoteId);
-		var placeOrderHandler = new PlaceOrderHandler(orderNotificationService, quoteService,
+		var placeOrderHandler = new PlaceOrderHandler(quoteService,
 			orderWriteRepository, GivenCurrentCustomer(customerId));
 
 		// When
