@@ -24,7 +24,7 @@ jobs:
         run: npm ci
 
       - name: Cypress run
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           working-directory: src/EcommerceDDD.Spa
           start: npm start -- --host 0.0.0.0
