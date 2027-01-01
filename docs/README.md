@@ -119,7 +119,7 @@ Each microservice is self-contained with its own API, Application, Domain and In
 |------------|---------|
 | .NET | 10 |
 | C# | 12 |
-| Koalesce | 1.0.0-beta.10 |
+| Koalesce | 1.0.0-beta.11 |
 | Ocelot | 25.0.0 |
 | Marten | 9.30.0 |
 | WolverineFx (Marten + Kafka) | 6.30.3 |

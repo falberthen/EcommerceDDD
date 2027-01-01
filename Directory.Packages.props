@@ -29,7 +29,7 @@
   </ItemGroup>
   <ItemGroup Label="API Gateway">
     <PackageVersion Include="Ocelot" Version="25.0.0" />
-    <PackageVersion Include="Koalesce" Version="1.0.0-beta.10" />
+    <PackageVersion Include="Koalesce" Version="1.0.0-beta.11" />
   </ItemGroup>
   <ItemGroup Label="Event Sourcing and Messaging">
     <PackageVersion Include="Marten" Version="9.30.0" />
